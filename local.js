@@ -34,7 +34,7 @@ function restore(done){
  g.innerHTML=`<h2 id="dh">استرجع نسخة احتياطية</h2><p class="sub" style="margin-bottom:14px">النسخة بتحل محل البيانات الموجودة على هذا الجوال.</p><label>اختر ملف النسخة<input class="field" type="file" id="rf" accept=".json,application/json" style="padding:10px"></label><label>أو الصق محتواها<textarea class="field" id="rt" style="height:90px;padding:10px"></textarea></label><p class="warn" id="re" role="alert"></p><div class="row"><button class="pri" id="rok">استرجع</button><button id="rno">إلغاء</button></div>`;
  g.showModal();const $=i=>document.getElementById(i);
  $('rno').onclick=()=>g.close();
- $('rok').onclick=async()=>{try{const fl=$('rf').files[0],o=check(fl?await fl.text():$('rt').value);localStorage.setItem(KEY,JSON.stringify(o));localStorage.setItem(BK+'-0',Date.now());g.close();fire();done('رجعت بياناتك')}catch(e){$('re').textContent='هذي مو نسخة صالحة من سهيل. بياناتك الحالية ما تغيرت.'}};
+ $('rok').onclick=async()=>{try{let old;const fl=$('rf').files[0],o=check(fl?await fl.text():$('rt').value);old=localStorage.getItem(KEY);localStorage.setItem(KEY,JSON.stringify(o));localStorage.setItem(BK+'-0',Date.now());g.close();fire();done('رجعت النسخة',old&&JSON.parse(old).cfg?()=>{localStorage.setItem(KEY,old);fire()}:null)}catch(e){$('re').textContent='هذي مو نسخة صالحة من سهيل. بياناتك الحالية ما تغيرت.'}};
 }
 /* start over: everything the app keeps on this phone goes; what it returns puts it all back, for as long as the app stays open */
 function wipe(){const o={};for(const k of Object.keys(localStorage))if(k.startsWith('amwali-')){o[k]=localStorage.getItem(k);localStorage.removeItem(k)}
